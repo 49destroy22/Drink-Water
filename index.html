@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Water bottle</title>
-<meta name="claude:search" content="A cozy water-drinking game with a pet goldfish. Every glass you log fills the goldfish's bowl; fill it each day to make the fish happy, and it grows week by week from a tiny fry to a grand goldfish. Daily and weekly quests earn pearls to buy bowl decorations like seaweed, a castle and a crown, and a monthly calendar of full and empty bowls shows past days. Bright aqua game screen with an animated fish, chunky buttons and a pearl shop. Also called a hydration tracker or virtual pet water reminder.">
+<meta name="claude:search" content="A cozy water-drinking game with a pet goldfish. Every glass you log fills the goldfish's bowl; fill it each day to make the fish happy, and it grows week by week from a tiny fry to a grand goldfish. Daily and weekly quests earn pearls to buy bowl decorations like seaweed, a castle and a crown, and a monthly calendar of full and empty bowls shows past days, which can be edited. Skip a whole day and the bowl dries up and the fish gets angry until you bring water back. Choose from six goldfish types, add daily Calendar reminders, and back up your data with a code. Bright aqua game screen with an animated fish, chunky buttons and a pearl shop. Also called a hydration tracker or virtual pet water reminder.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Water">
@@ -29,7 +29,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid #FFC93C;outline-offset:2px}
 svg.i{width:1em;height:1em;flex:none}
-.wrap{max-width:580px;margin:0 auto;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(40px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:580px;margin:0 auto;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(110px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:58px;border-radius:20px;font-weight:700;font-size:20px;color:#fff;transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(4px)}
 .btn.o{background:var(--orange);box-shadow:0 5px 0 var(--orange2)}.btn.o:active{box-shadow:0 1px 0 var(--orange2)}
@@ -74,6 +74,11 @@ h2{font-size:22px;font-weight:700;margin:0;line-height:1.15}
 #fishSwim{animation:swim 7s ease-in-out infinite;transform-origin:0 0}
 #fishBob{animation:bob 2.6s ease-in-out infinite}
 #fishBob.wig{animation:wig .55s ease-in-out}
+#fishSwim.still{animation:none;transform:translateX(-6px)}
+#fishBob.flop{animation:flop 1.8s ease-in-out infinite}
+@keyframes flop{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(-9deg) translateY(-3px)}}
+.steam{animation:fume 1.2s ease-in-out infinite alternate}
+@keyframes fume{to{transform:translateY(-3px)}}
 #fishScale{transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
 #fishPos,#water{transition:transform 1s cubic-bezier(.3,1.25,.5,1)}
 .tail{transform-origin:-38px 0;animation:wag .5s ease-in-out infinite alternate}
@@ -99,6 +104,7 @@ h2{font-size:22px;font-weight:700;margin:0;line-height:1.15}
     <defs>
       <linearGradient id="fBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#FF6A1A"/></linearGradient>
       <linearGradient id="fGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEB8A"/><stop offset="1" stop-color="#F2A516"/></linearGradient>
+      <linearGradient id="fDry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2BCB1"/><stop offset="1" stop-color="#8A8378"/></linearGradient>
       <linearGradient id="fFin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#FF8A2B"/></linearGradient>
       <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EDCFF" stop-opacity=".78"/><stop offset="1" stop-color="#1D8FD8" stop-opacity=".88"/></linearGradient>
       <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0A36A"/><stop offset="1" stop-color="#B9773F"/></linearGradient>
@@ -238,7 +244,11 @@ h2{font-size:22px;font-weight:700;margin:0;line-height:1.15}
 .cal button.tod span{color:var(--ink);font-weight:700}
 .cal button.sel{background:var(--track)}
 .cal button:disabled{opacity:.3;cursor:default}
-.dayinfo{margin:12px 0 0;font-weight:600;min-height:2.9em}
+.dayinfo{margin:12px 0 0;font-weight:600}
+.dayedit{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-weight:600;background:var(--track);border-radius:18px;padding:6px 6px 6px 14px}
+.dayedit[hidden]{display:none}
+.dayedit .step{background:var(--panel)}
+.dayedit .step button{background:var(--track)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--mute)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 </style>
@@ -252,7 +262,15 @@ h2{font-size:22px;font-weight:700;margin:0;line-height:1.15}
   <div class="stats" id="mstats"></div>
   <div class="cal" id="cal"></div>
   <div class="legend"><span><i style="background:#2FA8E8"></i>Bowl full</span><span><i style="background:#8FD3F5"></i>Part full</span><span><i style="background:var(--track)"></i>No water logged</span></div>
-  <p class="dayinfo" id="dayinfo">Tap a day to see its glasses.</p>
+  <p class="dayinfo" id="dayinfo">Tap a day to see or change its glasses.</p>
+  <div class="dayedit" id="dayedit" hidden><span>Glasses that day</span><div class="step"><button id="pminus" aria-label="One glass less">−</button><output id="pcount">0</output><button id="pplus" aria-label="One glass more">+</button></div></div>
+</section>
+
+<section class="panel" id="remind">
+  <div class="ph"><h2>Reminders</h2><span class="mute" id="rtimes"></span></div>
+  <p class="mute" style="margin:0 0 14px">Add a daily alert for each glass to your phone's Calendar. Your phone then reminds you on time, even when this app is closed.</p>
+  <button class="btn t" id="rics" style="width:100%;height:52px;font-size:17px"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-1.6 3h15.2L18 13V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0" fill="currentColor"/></svg>Add reminders to Calendar</button>
+  <p class="mute" style="margin:10px 0 0">To stop them, delete the "Drink a glass of water" events in Calendar. If you change your goal, add them again.</p>
 </section>
 
 <style>
@@ -264,14 +282,28 @@ h2{font-size:22px;font-weight:700;margin:0;line-height:1.15}
 .seg{display:flex;gap:4px;background:var(--track);border-radius:999px;padding:4px;flex-wrap:wrap}
 .seg button{height:44px;padding:0 12px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute)}
 .seg button[aria-pressed=true]{background:#2FA8E8;color:#fff}
+.row.col{flex-direction:column;align-items:stretch}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.types button{background:var(--track);border-radius:16px;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:600;gap:2px}
+.types svg{width:68px;height:46px}
+.types button[aria-pressed=true]{background:var(--panel);box-shadow:inset 0 0 0 3px var(--orange)}
+.bk{display:flex;gap:8px;flex-wrap:wrap}
+.bk .btn{flex:1}
+.btn.t.soft{background:var(--track);color:var(--ink);box-shadow:0 4px 0 rgba(4,50,85,.15)}
+textarea.code{width:100%;border-radius:14px;border:2px solid var(--track);background:var(--panel);padding:10px;font-size:16px;margin:10px 0 8px;resize:vertical}
 input.name{height:46px;border-radius:14px;border:2px solid var(--track);background:var(--panel);padding:0 12px;font-size:16px;width:12em;max-width:100%}
 </style>
 <section class="panel">
   <div class="ph"><h2>Settings</h2><span class="mute" id="perday"></span></div>
+  <div class="row col"><label>Goldfish type</label><div class="types" id="types" role="group" aria-label="Goldfish type"></div></div>
   <div class="row"><label for="fname">Fish name</label><input class="name" id="fname" maxlength="16" autocomplete="off"></div>
   <div class="row"><label for="goalv">Glasses a day</label><div class="step"><button id="gminus" aria-label="Fewer glasses">−</button><output id="goalv">8</output><button id="gplus" aria-label="More glasses">+</button></div></div>
   <div class="row"><label>Glass size</label><div class="seg" id="sizes" role="group" aria-label="Glass size"></div></div>
-  <p class="mute" style="margin:6px 0 0">Your fish and glasses are saved on this phone only.</p>
+  <div class="row col"><label>Backup</label>
+    <p class="mute" style="margin:0">Your fish and glasses are saved on this phone only. Copy a backup code and keep it in Notes, so you can restore everything on a new phone.</p>
+    <div class="bk"><button class="btn t" id="bcopy">Copy backup</button><button class="btn t soft" id="bshow">Restore</button></div>
+    <div id="rbox" hidden><textarea class="code" id="rcode" rows="3" placeholder="Paste your backup code here"></textarea><button class="btn t" id="rgo" style="width:100%">Restore from code</button></div>
+  </div>
 </section>
 </div>
 
@@ -279,7 +311,8 @@ input.name{height:46px;border-radius:14px;border:2px solid var(--track);backgrou
 .ov{position:fixed;inset:0;background:rgba(3,25,45,.55);display:grid;place-items:center;padding:20px;z-index:20}
 .ov[hidden]{display:none}
 .card{background:var(--panel);border-radius:30px;padding:24px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(4,50,85,.3);animation:popc .45s cubic-bezier(.3,1.6,.5,1)}
-.card svg{width:180px;height:120px}
+.card>svg{width:180px;height:110px}
+.card .types svg{width:60px;height:40px}
 .card h2{font-size:28px;margin:6px 0}
 .card p{margin:0 0 16px;color:var(--mute)}
 .card label{display:block;font-weight:600;margin-bottom:6px}
@@ -296,6 +329,7 @@ input.name{height:46px;border-radius:14px;border:2px solid var(--track);backgrou
     <svg id="wfish" viewBox="-100 -64 160 128"></svg>
     <h2 id="wt">Meet your goldfish</h2>
     <p>Every glass you drink fills its bowl. A full bowl each day makes it happy, and it grows bigger week by week.</p>
+    <div class="types" id="wtypes" role="group" aria-label="Goldfish type" style="margin-bottom:16px"></div>
     <label for="wname">Name your fish</label>
     <input class="name" id="wname" maxlength="16" value="Bubbles" autocomplete="off">
     <button class="btn o" id="wgo">Let's go <span class="pearl"></span> +20</button>
@@ -310,6 +344,13 @@ input.name{height:46px;border-radius:14px;border:2px solid var(--track);backgrou
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
+<style>
+.dock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(548px,calc(100% - 32px));display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:24px;padding:8px 8px 8px 18px;box-shadow:0 6px 0 rgba(4,50,85,.25),0 10px 30px rgba(4,40,70,.25);z-index:15;transition:transform .25s,opacity .25s}
+.dock.off{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.dock b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dock .btn{flex:1;height:50px;font-size:18px}
+</style>
+<div class="dock off" id="dock" aria-hidden="true"><b id="dcount">0 / 8</b><button class="btn o" id="ddrink" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>Drink a glass</button></div>
 
 <script>
 {
@@ -329,9 +370,22 @@ const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const keyOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const shift = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const TYPES = [
+  { id: "classic", name: "Classic", b: ["#FFB547", "#FF6A1A"], f: ["#FFD98A", "#FF8A2B"], belly: "#FFE3B3", line: "#D9530C" },
+  { id: "comet", name: "Comet", b: ["#FF8A6B", "#E8322A"], f: ["#FFE1D6", "#FF6B57"], belly: "#FFF1EA", line: "#B3221C" },
+  { id: "calico", name: "Calico", b: ["#FFF6EE", "#F4D3BC"], f: ["#FFFFFF", "#F2B98F"], belly: "#FFFFFF", line: "#C98A6A", spots: true },
+  { id: "moor", name: "Black moor", b: ["#5A6178", "#22263A"], f: ["#7A8199", "#2E3348"], belly: "#6E7690", line: "#11131C" },
+  { id: "lemon", name: "Lemon", b: ["#FFF08A", "#F5C518"], f: ["#FFF7C2", "#F2D24A"], belly: "#FFFBE0", line: "#C99A00" },
+  { id: "pearl", name: "Pearl", b: ["#FFFFFF", "#D3E2F2"], f: ["#FFFFFF", "#C2D4EA"], belly: "#FFFFFF", line: "#93A9C2" }
+];
+const SPOTS = '<circle cx="-12" cy="-12" r="8" fill="#FF8A2B"/><circle cx="10" cy="8" r="5.5" fill="#2B2B33"/><circle cx="-26" cy="6" r="6" fill="#FF8A2B"/><circle cx="2" cy="-22" r="4" fill="#2B2B33"/>';
+const SPARK = '<path d="M-30-40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFF3A6"/><path d="M50-26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFF3A6"/>';
+document.getElementById("bowl").querySelector("defs").insertAdjacentHTML("beforeend", TYPES.map(t =>
+  '<linearGradient id="fB-' + t.id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.b[0] + '"/><stop offset="1" stop-color="' + t.b[1] + '"/></linearGradient>' +
+  '<linearGradient id="fF-' + t.id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + t.f[0] + '"/><stop offset="1" stop-color="' + t.f[1] + '"/></linearGradient>').join(""));
 const plural = (n, w) => n + " " + w + (n === 1 ? "" : w.endsWith("s") ? "es" : "s");
 
-let S = { goal: 8, size: 250, log: {}, times: {}, happy: null, name: "Bubbles", pearls: 0, petted: {}, claimed: {}, owned: {}, placed: {}, stageSeen: 0, welcomed: false };
+let S = { goal: 8, size: 250, log: {}, times: {}, happy: null, name: "Bubbles", pearls: 0, petted: {}, claimed: {}, owned: {}, placed: {}, stageSeen: 0, welcomed: false, kind: "classic", v: 2 };
 function tk() { return keyOf(new Date()); }
 function count() { return S.log[tk()] || 0; }
 function happyCount() { return Object.keys(S.happy || {}).length; }
@@ -340,6 +394,8 @@ function scaleOf(h) { return 0.55 + Math.min(h, 28) * 0.016 + stageOf(h) * 0.03;
 function load() {
   try { const j = JSON.parse(localStorage.getItem(KEY) || "null"); if (j && typeof j === "object") S = { ...S, ...j }; } catch (e) {}
   for (const k of ["log", "times", "petted", "claimed", "owned", "placed"]) if (!S[k] || typeof S[k] !== "object") S[k] = {};
+  if (!TYPES.some(t => t.id === S.kind)) S.kind = "classic";
+  S.v = 2;
   if (!S.happy || typeof S.happy !== "object") {
     S.happy = {};
     for (const [k, v] of Object.entries(S.log)) if (v >= S.goal) S.happy[k] = 1;
@@ -379,34 +435,43 @@ const QUESTS = [
 ];
 const qKey = q => q.per + "|" + (q.per === "d" ? tk() : keyOf(weekStart())) + "|" + q.id;
 
-function mood(n) { const s = n / S.goal; return s >= 1 ? "happy" : s >= 0.4 ? "ok" : "thirsty"; }
+function wasDry() { const y = keyOf(shift(new Date(), -1)); if ((S.log[y] || 0) > 0) return false; return Object.keys(S.log).some(k => k < y && S.log[k] > 0); }
+function mood(n) { if (n <= 1 && wasDry()) return n === 0 ? "dry" : "angry"; const s = n / S.goal; return s >= 1 ? "happy" : s >= 0.4 ? "ok" : "thirsty"; }
 function line(n, m) {
   const b = due() - n, left = S.goal - n;
+  if (m === "dry") return "Hey! You forgot me and my bowl dried up. Water. Now!";
+  if (m === "angry") return "Phew, I can breathe again... but I'm still mad at you. Hmph.";
   if (m === "happy") return n > S.goal ? "Splashy! Extra water is a real treat." : ["My bowl is full! You're the best.", "Ahh, so fresh. Thank you!", "Full bowl, happy fish!"][new Date().getDate() % 3];
   if (b > 0) return b === 1 ? "Psst... my water's low. One glass for me?" : "Psst... we're " + b + " glasses behind. A sip for me?";
   if (n === 0) return hourNow() < START ? "Morning! Let's fill my bowl together today." : "Hi! Let's start filling my bowl.";
   return "Mmm, nice! " + plural(left, "more glass") + " to a full bowl.";
 }
 
-function fishArt(m, gold, crown) {
-  const mouth = m === "happy" ? "M36 7q5 7 10 0" : m === "ok" ? "M37 9h8" : "M37 12q4-5 8 0";
-  return '<g class="tail"><path d="M-38 0C-58-28-84-38-94-26C-86-10-84 10-94 26C-84 38-58 28-38 0Z" fill="url(#fFin)"/><path d="M-50-4L-80-20M-52 0H-84M-50 4L-80 20" stroke="#E2560E" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></g>' +
-    '<path d="M-12-28C-2-52 26-52 34-28Z" fill="url(#fFin)"/>' +
-    '<ellipse rx="46" ry="32" fill="url(#' + (gold ? "fGold" : "fBody") + ')"/>' +
-    '<path d="M-34 12C-14 30 22 30 42 10C22 20-10 22-34 12Z" fill="#FFE3B3" opacity=".75"/>' +
-    '<path d="M-18-12q7 7 0 14M-6-17q7 8 0 16M6-14q7 7 0 14" stroke="#D9530C" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-    '<path class="pec" d="M4 8C-4 24-20 28-24 20C-16 18-6 12 4 8Z" fill="url(#fFin)"/>' +
+function fishArt(m, gold, crown, kind) {
+  const t = TYPES.find(x => x.id === (kind || S.kind)) || TYPES[0], ink = t.id === "moor" ? "#F3C6B0" : "#8A3A08";
+  const dry = m === "dry", cross = m === "dry" || m === "angry", fin = dry ? "fDry" : "fF-" + t.id, line = dry ? "#6F685E" : t.line, belly = dry ? "#D6D0C6" : t.belly;
+  const mouth = cross ? "M36 13q5-7 10 0" : m === "happy" ? "M36 7q5 7 10 0" : m === "ok" ? "M37 9h8" : "M37 12q4-5 8 0";
+  return '<g class="tail"><path d="M-38 0C-58-28-84-38-94-26C-86-10-84 10-94 26C-84 38-58 28-38 0Z" fill="url(#' + fin + ')"/><path d="M-50-4L-80-20M-52 0H-84M-50 4L-80 20" stroke="' + line + '" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></g>' +
+    '<path d="M-12-28C-2-52 26-52 34-28Z" fill="url(#' + fin + ')"/>' +
+    '<ellipse rx="46" ry="32" fill="url(#' + (dry ? "fDry" : gold && t.id === "classic" ? "fGold" : "fB-" + t.id) + ')"/>' + (t.spots && !dry ? SPOTS : "") +
+    '<path d="M-34 12C-14 30 22 30 42 10C22 20-10 22-34 12Z" fill="' + belly + '" opacity=".75"/>' +
+    '<path d="M-18-12q7 7 0 14M-6-17q7 8 0 16M6-14q7 7 0 14" stroke="' + line + '" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<path class="pec" d="M4 8C-4 24-20 28-24 20C-16 18-6 12 4 8Z" fill="url(#' + fin + ')"/>' +
     '<circle cx="24" cy="-6" r="11" fill="#fff"/><circle cx="27" cy="-5" r="6.5" fill="#1B2430"/><circle cx="29.5" cy="-8" r="2.4" fill="#fff"/>' +
-    (m === "thirsty" ? '<path d="M14-21L31-16" stroke="#8A3A08" stroke-width="3" stroke-linecap="round"/>' : "") +
-    '<ellipse cx="22" cy="10" rx="6" ry="3.5" fill="#FF4F74" opacity="' + (m === "happy" ? .6 : .3) + '"/>' +
-    '<path d="' + mouth + '" stroke="#8A3A08" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+    (dry ? '<path d="M12.6-5a11.4 11.4 0 0 1 22.8 0Z" fill="#A39C91"/>' : "") +
+    (cross ? '<path d="M12-24L34-13" stroke="' + ink + '" stroke-width="4" stroke-linecap="round"/>' : "") +
+    (m === "thirsty" ? '<path d="M14-21L31-16" stroke="' + ink + '" stroke-width="3" stroke-linecap="round"/>' : "") +
+    '<ellipse cx="22" cy="10" rx="6" ry="3.5" fill="#FF4F74" opacity="' + (m === "happy" ? .6 : m === "angry" ? .9 : .3) + '"/>' +
+    '<path d="' + mouth + '" stroke="' + ink + '" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+    (m === "angry" ? '<g class="steam"><path d="M30-42l5 4M37-47l1 6M24-38l6 2" stroke="#E53935" stroke-width="3.2" stroke-linecap="round"/><circle cx="46" cy="-36" r="5" fill="#fff" opacity=".9"/><circle cx="54" cy="-44" r="3.4" fill="#fff" opacity=".75"/></g>' : "") +
+    (gold && !dry ? SPARK : "") +
     (crown ? '<g transform="translate(12 -52)">' + CROWN + "</g>" : "");
 }
 
 let fishSig = "", talkUntil = 0;
 function renderScene(n, m) {
   const h = happyCount(), st = stageOf(h), sc = scaleOf(h), share = Math.min(n / S.goal, 1);
-  const minF = 0.3 + 0.2 * sc, frac = minF + (1 - minF) * share;
+  const minF = 0.3 + 0.2 * sc, frac = m === "dry" ? 0.13 : minF + (1 - minF) * share;
   const level = 286 - frac * 206;
   $("water").style.transform = "translateY(" + level + "px)";
   $("bubbles").style.setProperty("--rise", Math.max(20, 262 - level) + "px");
@@ -416,9 +481,11 @@ function renderScene(n, m) {
   $("fishPos").style.transform = "translate(160px," + yc + "px)";
   const swim = $("fishSwim");
   swim.style.setProperty("--amp", amp + "px");
-  const dur = (m === "happy" ? 5 : m === "ok" ? 7 : 10) + "s";
+  const dur = (m === "angry" ? 3.6 : m === "happy" ? 5 : m === "ok" ? 7 : 10) + "s";
+  swim.classList.toggle("still", m === "dry"); $("fishBob").classList.toggle("flop", m === "dry");
+  $("bubbles").style.display = m === "dry" ? "none" : "";
   if (swim.style.animationDuration !== dur) swim.style.animationDuration = dur;
-  const sig = m + st + (S.placed.crown ? "c" : "") + sc.toFixed(3);
+  const sig = m + st + S.kind + (S.placed.crown ? "c" : "") + sc.toFixed(3);
   if (sig !== fishSig) { $("fishScale").innerHTML = fishArt(m, st === 3, !!S.placed.crown); $("fishScale").style.transform = "scale(" + sc + ")"; fishSig = sig; }
   for (const d of DECOR) { const el = $("d-" + d.id); if (el) el.style.display = S.placed[d.id] ? "" : "none"; }
   $("d-stone-bubbles").style.display = S.placed.stone ? "" : "none";
@@ -431,7 +498,7 @@ function render() {
   const n = count(), g = S.goal, m = mood(n), h = happyCount(), st = stageOf(h);
   $("lv").textContent = st + 1;
   $("hname").textContent = S.name;
-  $("hstage").textContent = STAGES[st].name + " · " + (m === "happy" ? "happy" : m === "ok" ? "content" : "thirsty");
+  $("hstage").textContent = STAGES[st].name + " · " + ({ happy: "happy", ok: "content", thirsty: "thirsty", dry: "dried up", angry: "grumpy" }[m]);
   $("pearls").textContent = S.pearls;
   $("streak").textContent = streak();
   renderScene(n, m);
@@ -482,6 +549,9 @@ function render() {
            : '<button class="buy" data-b="' + d.id + '"' + (S.pearls < d.cost ? " disabled" : "") + '><span class="pearl"></span>' + d.cost + "</button>") + "</div>";
   }).join("");
   renderHist(n, g);
+  $("types").innerHTML = typesHTML();
+  $("dcount").textContent = n + " / " + g;
+  $("rtimes").textContent = plural(g, "alert") + ", " + clock(START) + " to " + clock(END);
   // settings
   if (document.activeElement !== $("fname")) $("fname").value = S.name;
   $("goalv").textContent = g;
@@ -525,7 +595,7 @@ function showGrow(st) {
 
 // actions
 $("drink").addEventListener("click", () => {
-  const k = tk(), n = count();
+  const k = tk(), n = count(), was = mood(n);
   if (n >= 30) return;
   S.log[k] = n + 1; (S.times[k] = S.times[k] || []).push(Date.now());
   let full = false;
@@ -535,7 +605,9 @@ $("drink").addEventListener("click", () => {
     setTimeout(() => { confetti(); say("Yay! My bowl is full. Thank you!", 3500); toast("Bowl full! Claim your quest reward below.", 2800); }, 700);
     const st = stageOf(happyCount());
     if (st > S.stageSeen) { S.stageSeen = st; save(); setTimeout(() => showGrow(st), 2400); }
-  } else if (n + 1 > S.goal) setTimeout(() => say("Splash! Bonus water!", 2200), 600);
+  } else if (was === "dry") setTimeout(() => say("Gasp... water! I'm alive again. Still angry with you, though.", 3600), 600);
+  else if (was === "angry") setTimeout(() => say("Hmph... fine. You're forgiven. Keep it coming!", 3000), 600);
+  else if (n + 1 > S.goal) setTimeout(() => say("Splash! Bonus water!", 2200), 600);
 });
 $("undo").addEventListener("click", () => {
   const k = tk(), n = count();
@@ -547,7 +619,7 @@ $("undo").addEventListener("click", () => {
 $("fishHit").addEventListener("click", () => {
   const b = $("fishBob"); b.classList.remove("wig"); void b.getBoundingClientRect(); b.classList.add("wig"); setTimeout(() => b.classList.remove("wig"), 600);
   const first = !S.petted[tk()]; S.petted[tk()] = true; save();
-  say(TAPS[Math.floor(Math.random() * TAPS.length)], 2500);
+  say(["dry", "angry"].includes(mood(count())) ? "Hmph! Don't \"hi\" me. Water first." : TAPS[Math.floor(Math.random() * TAPS.length)], 2500);
   if (first) render();
 });
 $("quests").addEventListener("click", e => {
@@ -578,7 +650,7 @@ function renderHist(n, g) {
   const keys = Object.keys(S.log).filter(k => S.log[k] > 0).sort(), first = keys[0] && keys[0] < today ? keys[0] : today;
   $("mname").textContent = view.toLocaleDateString([], { month: "long", year: "numeric" });
   $("mnext").disabled = y === now.getFullYear() && mo === now.getMonth();
-  $("mprev").disabled = y * 12 + mo <= +first.slice(0, 4) * 12 + (+first.slice(5, 7) - 1);
+  $("mprev").disabled = y * 12 + mo <= now.getFullYear() * 12 + now.getMonth() - 12;
   let html = WD.map(w => '<div class="wd">' + w + "</div>").join("") + "<div></div>".repeat(lead), full = 0, total = 0, counted = 0;
   for (let d = 1; d <= days; d++) {
     const k = y + "-" + pad(mo + 1) + "-" + pad(d), v = k === today ? n : S.log[k] || 0, fut = k > today, f = Math.min(v / g, 1), happy = !!S.happy[k];
@@ -595,11 +667,69 @@ function renderHist(n, g) {
     let t = new Date(yy, mm - 1, dd).toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" }) + ": " + plural(v, "glass") + " (" + amount(v * S.size) + ")" + (S.happy[pick] ? ", bowl full" : v ? ", bowl not full" : "");
     if (ts.length) t += ". First at " + atTime(ts[0]) + (ts.length > 1 ? ", last at " + atTime(ts[ts.length - 1]) : "");
     $("dayinfo").textContent = t + ".";
-  } else $("dayinfo").textContent = DAYTXT;
+    $("dayedit").hidden = false; $("pcount").textContent = v;
+  } else { $("dayinfo").textContent = DAYTXT; $("dayedit").hidden = true; }
 }
 $("mprev").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); pick = null; render(); });
 $("mnext").addEventListener("click", () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); pick = null; render(); });
 $("cal").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (!b || b.disabled) return; pick = pick === b.dataset.k ? null : b.dataset.k; render(); });
+function typesHTML() {
+  return TYPES.map(t => '<button data-kind="' + t.id + '" aria-pressed="' + (t.id === S.kind) + '"><svg viewBox="-100 -64 160 128"><g transform="scale(.8)">' + fishArt("happy", false, false, t.id) + "</g></svg>" + t.name + "</button>").join("");
+}
+function setDay(k, v) {
+  if (k === tk()) { const n = count(); if (v > n) $("drink").click(); else if (v < n) $("undo").click(); return; }
+  v = Math.max(0, Math.min(30, v));
+  if (v) S.log[k] = v; else delete S.log[k];
+  if (v >= S.goal) S.happy[k] = 1; else delete S.happy[k];
+  const st = stageOf(happyCount());
+  if (st > S.stageSeen) { S.stageSeen = st; setTimeout(() => showGrow(st), 300); }
+  save(); render();
+}
+$("pminus").addEventListener("click", () => { if (pick) setDay(pick, (pick === tk() ? count() : S.log[pick] || 0) - 1); });
+$("pplus").addEventListener("click", () => { if (pick) setDay(pick, (pick === tk() ? count() : S.log[pick] || 0) + 1); });
+$("types").addEventListener("click", e => { const b = e.target.closest("button[data-kind]"); if (!b) return; S.kind = b.dataset.kind; save(); render(); say("Ooh, a new look! How do I look?", 2600); });
+$("wtypes").addEventListener("click", e => { const b = e.target.closest("button[data-kind]"); if (!b) return; S.kind = b.dataset.kind; $("wtypes").innerHTML = typesHTML(); $("wfish").innerHTML = '<g transform="scale(.75)">' + fishArt("happy", false, false) + "</g>"; });
+// reminders: a calendar file with one daily repeating event per glass
+const icsText = s => String(s).replace(/([,;\\])/g, "\\$1");
+function buildICS() {
+  const d = new Date(), ymd = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const ev = Array.from({ length: S.goal }, (_, i) => {
+    const q = Math.round(slot(i) * 4) / 4, hm = pad(Math.floor(q)) + pad(Math.round((q % 1) * 60));
+    return ["BEGIN:VEVENT", "UID:drink-water-" + i + "-" + ymd + "@49destroy22.github.io", "DTSTAMP:" + stamp, "DTSTART:" + ymd + "T" + hm + "00", "DURATION:PT5M", "RRULE:FREQ=DAILY",
+      "SUMMARY:Drink a glass of water", "DESCRIPTION:" + icsText(S.name + " is waiting. Glass " + (i + 1) + " of " + S.goal + ". " + location.href),
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Drink a glass of water", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"].join("\r\n");
+  });
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Drink-Water//Goldfish//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"].concat(ev, ["END:VCALENDAR"]).join("\r\n");
+}
+$("rics").addEventListener("click", () => {
+  try {
+    const url = URL.createObjectURL(new Blob([buildICS()], { type: "text/calendar" })), a = document.createElement("a");
+    a.href = url; a.download = "water-reminders.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 8000);
+    toast("Opening Calendar. Tap Add All to save your reminders.", 4500);
+  } catch (e) { toast("Calendar couldn't open here. Open the app from its web link and try again.", 4500); }
+});
+// backup and restore
+const SKEY = "DW1:";
+$("bcopy").addEventListener("click", () => {
+  const code = SKEY + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  const show = () => { $("rbox").hidden = false; $("rcode").value = code; $("rcode").select(); toast("Copy the code in the box and keep it in Notes.", 4000); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(code).then(() => toast("Backup code copied. Paste it into Notes to keep it safe.", 3500), show); else show();
+});
+$("bshow").addEventListener("click", () => { $("rbox").hidden = !$("rbox").hidden; $("rcode").value = ""; });
+let armed = 0;
+$("rgo").addEventListener("click", () => {
+  let data = null;
+  try { const raw = $("rcode").value.trim(); data = JSON.parse(decodeURIComponent(escape(atob(raw.startsWith(SKEY) ? raw.slice(SKEY.length) : raw)))); } catch (e) {}
+  if (!data || typeof data !== "object" || !data.log) { toast("That code doesn't look right. Copy the whole code and try again.", 3500); return; }
+  if (Date.now() - armed > 5000) { armed = Date.now(); $("rgo").textContent = "Tap again to replace this phone's data"; setTimeout(() => ($("rgo").textContent = "Restore from code"), 5000); return; }
+  S = { ...S, ...data, happy: data.happy || null }; save(); load(); save(); $("rbox").hidden = true; $("rgo").textContent = "Restore from code"; fishSig = ""; render(); toast("Restored! Welcome back, " + S.name + ".", 3000);
+});
+// keep a drink button in reach while scrolling
+$("ddrink").addEventListener("click", () => $("drink").click());
+if ("IntersectionObserver" in window) {
+  const dockWatch = new IntersectionObserver(es => { const off = es[0].isIntersecting; $("dock").classList.toggle("off", off); $("dock").setAttribute("aria-hidden", off); $("ddrink").tabIndex = off ? -1 : 0; }, { threshold: 0 });
+  dockWatch.observe(document.querySelector(".today"));
+}
 document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
 setInterval(render, 60000);
 
@@ -609,7 +739,7 @@ const start = d => {
   load();
   if (d && d.log && !Object.keys(S.log).length) { S = { ...S, ...d }; load(); }
   render();
-  if (!S.welcomed) { $("wfish").innerHTML = '<g transform="scale(.75)">' + fishArt("happy", false, false) + "</g>"; $("welcome").hidden = false; }
+  if (!S.welcomed) { $("wtypes").innerHTML = typesHTML(); $("wfish").innerHTML = '<g transform="scale(.75)">' + fishArt("happy", false, false) + "</g>"; $("welcome").hidden = false; }
 };
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
 }
