@@ -103,6 +103,20 @@ h2{font-size:22px;font-weight:700;margin:0;line-height:1.15}
 @keyframes fbob{0%,100%{transform:translate(222px,226px)}50%{transform:translate(222px,218px)}}
 #bowl{display:block;width:100%;height:min(48vh,400px);margin-top:44px;overflow:visible}
 #fishHit{cursor:pointer}
+[data-poke]{cursor:pointer}
+.poke{animation:poke .55s ease-in-out!important;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes poke{30%{transform:scale(1.14,.88)}60%{transform:scale(.94,1.1)}}
+.burst{animation:rise 1.8s ease-in 1 forwards;opacity:0}
+.pellet{transition:transform 1.1s cubic-bezier(.4,0,.7,1),opacity .3s}
+#fishBob.eat{animation:eat .32s ease-in-out 4}
+@keyframes eat{50%{transform:scale(1.07,.95) translateY(-3px)}}
+#fishSwim.paused{animation-play-state:paused}
+#foodjar{position:absolute;right:12px;top:100px;z-index:3;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(4,50,85,.22);display:grid;place-items:center;padding:0}
+#foodjar[hidden]{display:none}
+#foodjar svg{width:34px;height:34px}
+#foodjar b{position:absolute;right:-2px;top:-2px;min-width:22px;height:22px;border-radius:11px;background:#FF4F74;color:#fff;font-size:13px;line-height:22px;text-align:center;padding:0 5px}
+#foodjar.new{animation:bump .6s ease-in-out 2}
+@media (max-width:360px){#foodjar{width:46px;height:46px;right:8px}#foodjar svg{width:28px;height:28px}}
 #fishSwim{animation:swim 7s ease-in-out infinite;transform-origin:0 0}
 #fishBob{animation:bob 2.6s ease-in-out infinite}
 #fishBob.wig{animation:wig .55s ease-in-out}
@@ -132,6 +146,7 @@ h2{font-size:22px;font-weight:700;margin:0;line-height:1.15}
 </style>
 <section class="scene" id="scene">
   <div class="say" id="say" aria-live="polite">Hi! Let's fill my bowl.</div>
+  <button id="foodjar" hidden aria-label="Feed Bubbles"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="9" y="4" width="22" height="7" rx="3" fill="#FF7A59"/><path d="M8 13q0-3 3-3h18q3 0 3 3v19q0 4-4 4H12q-4 0-4-4Z" fill="#DDF3FF" stroke="#7FB8DA" stroke-width="2"/><circle cx="15" cy="27" r="3" fill="#F4A261"/><circle cx="22" cy="30" r="3" fill="#E9C46A"/><circle cx="25" cy="23" r="3" fill="#F4A261"/><circle cx="17" cy="20" r="2.5" fill="#E9C46A"/></svg><b id="foodn">0</b></button>
   <svg id="bowl" viewBox="0 0 320 320" role="img" aria-label="Goldfish bowl">
 
     <rect x="-400" y="292" width="1120" height="60" fill="url(#wood)"/>
@@ -161,6 +176,7 @@ h2{font-size:22px;font-weight:700;margin:0;line-height:1.15}
         <circle class="bub" cx="118" cy="272" r="2.6" fill="#fff" style="animation-delay:2.4s"/>
         <g id="d-stone-bubbles"><circle class="bub" cx="172" cy="262" r="3" fill="#fff" style="animation-duration:2.2s"/><circle class="bub" cx="175" cy="262" r="2.2" fill="#fff" style="animation-duration:2.2s;animation-delay:.7s"/><circle class="bub" cx="170" cy="262" r="2.6" fill="#fff" style="animation-duration:2.2s;animation-delay:1.4s"/></g>
       </g>
+      <g id="pellets"></g>
       <g id="fishPos" style="transform:translate(160px,200px)">
         <g id="fishSwim"><g id="fishBob"><g id="fishHit"><g id="fishScale"></g></g></g></g>
       </g>
@@ -634,7 +650,14 @@ const FART = {
   seahorse: '<path d="M2-16c6 0 8 6 3 9 4 3 4 9-1 13-3 3-1 7 2 7-4 2-8-1-7-6 1-4 4-6 1-9-3-2-3-9 2-14z" fill="#FFC23D"/><circle cx="4" cy="-11" r="1.4" fill="#222"/><path d="M6-12l5-1" stroke="#FFC23D" stroke-width="2.5" stroke-linecap="round"/>'
 };
 const FPOS = { snail: "fr-crawl", shrimp: "fr-hop", guppy: "fr-swim", pleco: "fr-crawl2", seahorse: "fr-bob" };
-const TAPS = ["Blub blub!", "Hi there!", "Hee hee, that tickles!", "You're my favourite human.", "Bubble hug!"];
+const TAPS = ["Blub blub!", "Hi there!", "Hee hee, that tickles!", "You're my favourite human.", "Bubble hug!", "Boop! Right on the nose.", "I was just thinking about you.", "Blub! That means hello in fish.", "Did you know I can't blink? Staring contest!", "I counted my bubbles today. Lots.", "You look great today. Very hydrated.", "Wiggle wiggle!", "Ooh, a visitor!", "Is it snack time? It's always snack time.", "I just did a loop. Did you see?", "Bloop. Sorry, hiccup.", "My fins are extra shiny today.", "Tap me again. I dare you!", "I'm practising my swimming. Ten out of ten.", "You and me, best buddies.", "I had a dream about a giant glass of water.", "Splish splash!", "Fun fact: goldfish remember for months, not seconds.", "Psst... you're doing amazing.", "I like your face. It's a good face.", "Round and round I go!", "Shh... I'm pretending to be a rock.", "Bubbles for you! Pop pop pop.", "Water you up to? Heh.", "Fish puns are o-fish-ally my thing.", "Hello from the bottom of the bowl!", "I'm not small, I'm fun-sized.", "Happy fins, happy me.", "Your glass and my bowl are a team.", "Life is better with bubbles.", "Wheee!", "I tried to high-five you. No hands, though.", "Every sip makes my day.", "Can we be friends forever? Fins crossed.", "I'm a little fish with big dreams.", "Hehe, again!", "Stay cool, stay wet.", "I just found the shiniest pebble.", "Sip, sip, hooray!", "I'm the luckiest fish in the world.", "Did you hear that? Just me, blubbing.", "Gentle taps only. I'm delicate. Kidding!", "Bubble, bubble, I'm in no trouble.", "Let's make today a full-bowl day.", "Oh hi! I was mid-zoomie.", "I love it when you visit.", "My bowl, my rules: more water, more fun.", "Blubbity blub!", "I wrote you a song. It goes: blub."];
+const TAPS_LOW = ["Blub... my water's a bit low.", "A glass for you means a bowl for me!", "Thirsty fish here. Just saying.", "Sip time? Pretty please?", "I'd do a happy dance, but my water's low.", "More water, more zoomies!", "Drink up, buttercup. I'll cheer!", "My bowl misses your glasses."];
+const TAPS_FULL = ["Full bowl, full heart!", "Best. Day. Ever.", "I'm swimming in happiness. Literally.", "You did it! I'm so proud of us.", "Look at me go! Zoom zoom!", "Splashy happy fish reporting in!", "Fins up for you!", "This is the life."];
+let tapRecent = [];
+function tapLine(m) {
+  const pool = (m === "thirsty" ? TAPS.concat(TAPS_LOW, TAPS_LOW) : m === "happy" ? TAPS.concat(TAPS_FULL) : TAPS).filter(x => !tapRecent.includes(x));
+  const pick = pool[Math.floor(Math.random() * pool.length)]; tapRecent.push(pick); if (tapRecent.length > 20) tapRecent.shift(); return pick;
+}
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const keyOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
@@ -654,7 +677,7 @@ document.getElementById("gdefs").querySelector("defs").insertAdjacentHTML("befor
   '<linearGradient id="fF-' + t.id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + t.f[0] + '"/><stop offset="1" stop-color="' + t.f[1] + '"/></linearGradient>').join(""));
 const plural = (n, w) => n + " " + w + (n === 1 ? "" : w.endsWith("s") ? "es" : "s");
 
-let S = { goal: 8, size: 250, log: {}, times: {}, happy: null, name: "Bubbles", pearls: 0, petted: {}, claimed: {}, owned: {}, placed: {}, stageSeen: 0, welcomed: false, kind: "classic", v: 3, beg: null, shields: 0, shielded: {}, shieldWeek: "", strength: {}, habits: null, hlog: {}, gbub: {}, gmax: {}, ml: {}, theme: "classic", themes: {}, sound: true, badges: {}, cups: {}, comeback: null, friends: {}, friendsOn: {}, chal: {} };
+let S = { goal: 8, size: 250, log: {}, times: {}, happy: null, name: "Bubbles", pearls: 0, petted: {}, claimed: {}, owned: {}, placed: {}, stageSeen: 0, welcomed: false, kind: "classic", v: 3, beg: null, shields: 0, shielded: {}, shieldWeek: "", strength: {}, habits: null, hlog: {}, gbub: {}, gmax: {}, ml: {}, theme: "classic", themes: {}, sound: true, badges: {}, cups: {}, comeback: null, friends: {}, friendsOn: {}, chal: {}, food: 0 };
 const DEFAULTS = JSON.stringify(S);
 const OBJ_FIELDS = Object.keys(S).filter(k => S[k] && typeof S[k] === "object" && !Array.isArray(S[k]));
 const dnum = k => Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / 864e5;
@@ -676,6 +699,7 @@ function load() {
   S.goal = Math.min(16, Math.max(4, Math.round(+S.goal) || 8));
   if (!SIZES.includes(+S.size)) S.size = 250; else S.size = +S.size;
   S.pearls = Math.max(0, Math.floor(+S.pearls) || 0);
+  S.food = Math.min(30, Math.max(0, Math.floor(+S.food) || 0));
   if (Array.isArray(S.habits)) S.habits = S.habits.filter(h => h && h.id != null && h.name).map(h => ({ id: String(h.id), name: String(h.name).slice(0, 30), on: !!h.on }));
   if (!THEMES[S.theme]) S.theme = "classic";
   if (typeof S.sound !== "boolean") S.sound = true;
@@ -747,18 +771,38 @@ function lifetimeMl() { return Object.values(S.ml).reduce((a, v) => a + v, 0); }
 function mlOn(k) { return S.ml[k] != null ? S.ml[k] : (S.log[k] || 0) * S.size; }
 function bestStreak() { const ks = [...new Set(Object.keys(S.happy).concat(Object.keys(S.shielded)))].sort(); let best = 0, run = 0, prev = null; for (const k of ks) { const d = dnum(k); if (prev === null || d !== prev + 1) run = 0; if (S.happy[k]) run++; prev = d; best = Math.max(best, run); } return best; }
 let actx = null;
+let noiseBuf = null;
 function sfx(kind) {
   if (!S.sound) return;
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === "suspended") actx.resume();
-    const notes = { blub: [[620, 180, .09]], chime: [[880, 880, .12], [1320, 1320, .18]], grow: [[523, 523, .1], [659, 659, .1], [784, 784, .1], [1047, 1047, .22]], pop: [[900, 1400, .06]] }[kind] || [];
-    let t = actx.currentTime;
-    for (const [f1, f2, d] of notes) {
-      const o = actx.createOscillator(), g = actx.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + d);
-      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + d + .02); t += d * .85;
+    const A = actx, t0 = A.currentTime, rnd = (a, b) => a + Math.random() * (b - a);
+    const tone = (type, f1, f2, at, d, vol) => {
+      const o = A.createOscillator(), g = A.createGain(); o.type = type;
+      o.frequency.setValueAtTime(f1, t0 + at); o.frequency.exponentialRampToValueAtTime(f2, t0 + at + d);
+      g.gain.setValueAtTime(.0001, t0 + at); g.gain.exponentialRampToValueAtTime(vol, t0 + at + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + at + d);
+      o.connect(g); g.connect(A.destination); o.start(t0 + at); o.stop(t0 + at + d + .03);
+    };
+    const noise = (at, d, freq, vol, q) => {
+      if (!noiseBuf) { noiseBuf = A.createBuffer(1, A.sampleRate * .5, A.sampleRate); const c = noiseBuf.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = Math.random() * 2 - 1; }
+      const n = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); n.buffer = noiseBuf; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q || 1.2;
+      g.gain.setValueAtTime(vol, t0 + at); g.gain.exponentialRampToValueAtTime(.0001, t0 + at + d);
+      n.connect(f); f.connect(g); g.connect(A.destination); n.start(t0 + at); n.stop(t0 + at + d + .02);
+    };
+    const blub = (at, base) => { tone("sine", base, base * 2.3, at, .07, .2); tone("sine", base * 1.2, base * 2.6, at + .11, .08, .16); };
+    if (kind === "blub") { blub(0, rnd(330, 520)); if (Math.random() < .4) tone("sine", rnd(900, 1200), rnd(1500, 1900), .26, .05, .08); }
+    else if (kind === "bubbles") { for (let i = 0; i < 5; i++) tone("sine", rnd(500, 800), rnd(1300, 1900), i * .07 + rnd(0, .03), .05, .12); }
+    else if (kind === "kaching") { noise(0, .05, 2500, .35); tone("triangle", 1100, 900, 0, .05, .12); [2637, 3136, 4186].forEach((f, i) => tone("sine", f, f * .995, .07 + i * .015, .7, .09)); }
+    else if (kind === "celebrate") { [523, 659, 784, 1047].forEach((f, i) => tone("triangle", f, f, i * .09, .14, .16)); [1047, 1319, 1568].forEach(f => tone("sine", f, f, .38, .7, .08)); [2093, 2637, 3136, 2637].forEach((f, i) => tone("sine", f, f, .5 + i * .08, .12, .05)); }
+    else if (kind === "eat") { for (let i = 0; i < 3; i++) tone("triangle", 300, 170, i * .16, .08, .2); }
+    else if (kind === "swish") { noise(0, .35, 900, .25, .7); }
+    else if (kind === "plink") { [1319, 1568, 1976].forEach((f, i) => tone("sine", f, f, i * .07, .16, .1)); }
+    else if (kind === "knock") { tone("triangle", 190, 140, 0, .07, .3); tone("triangle", 190, 140, .14, .07, .3); }
+    else if (kind === "sparkle") { [2349, 2793, 3136, 3729].forEach((f, i) => tone("sine", f, f, i * .06, .2, .06)); }
+    else {
+      const notes = { chime: [[880, 880, .12], [1320, 1320, .18]], grow: [[523, 523, .1], [659, 659, .1], [784, 784, .1], [1047, 1047, .22]], pop: [[900, 1400, .06]] }[kind] || [];
+      let at = 0; for (const [f1, f2, d] of notes) { tone("sine", f1, f2, at, d, .18); at += d * .85; }
     }
   } catch (e) {}
 }
@@ -812,13 +856,15 @@ function renderScene(n, m) {
   swim.classList.toggle("still", m === "dry"); $("fishBob").classList.toggle("flop", m === "dry");
   $("bubbles").style.display = m === "dry" ? "none" : "";
   if (swim.style.animationDuration !== dur) swim.style.animationDuration = dur;
-  const sig = m + st + S.kind + (S.placed.crown ? "c" : "") + sc.toFixed(3);
-  if (sig !== fishSig) { $("fishScale").innerHTML = fishArt(m, st === 3, !!S.placed.crown); $("fishScale").style.transform = "scale(" + sc + ")"; fishSig = sig; }
+  const fed = (S.fedUntil || 0) > Date.now(), mv = fed && (m === "thirsty" || m === "ok") ? "happy" : m;
+  $("foodjar").hidden = !(S.food > 0); $("foodn").textContent = S.food || 0; $("foodjar").setAttribute("aria-label", "Feed " + S.name + ", " + (S.food || 0) + " left");
+  const sig = mv + st + S.kind + (S.placed.crown ? "c" : "") + sc.toFixed(3);
+  if (sig !== fishSig) { $("fishScale").innerHTML = fishArt(mv, st === 3, !!S.placed.crown); $("fishScale").style.transform = "scale(" + sc + ")"; fishSig = sig; }
   for (const d of DECOR) { const el = $("d-" + d.id); if (el) el.style.display = S.placed[d.id] ? "" : "none"; }
   $("d-stone-bubbles").style.display = S.placed.stone ? "" : "none";
   const fsig = Object.keys(S.friendsOn).filter(k => S.friendsOn[k] && S.friends[k]).join(",");
-  if ($("friends")._k !== fsig) { $("friends")._k = fsig; $("friends").innerHTML = fsig ? fsig.split(",").map(id => '<g class="' + FPOS[id] + '"><g>' + FART[id] + "</g></g>").join("") : ""; }
-  $("hearts").style.display = m === "happy" || (S.fedUntil || 0) > Date.now() ? "" : "none";
+  if ($("friends")._k !== fsig) { $("friends")._k = fsig; $("friends").innerHTML = fsig ? fsig.split(",").map(id => '<g class="' + FPOS[id] + '" data-poke="' + id + '" role="button" aria-label="' + id + '"><g><circle r="18" fill="transparent"/>' + FART[id] + "</g></g>").join("") : ""; }
+  $("hearts").style.display = m === "happy" || (fed && m !== "dry" && m !== "angry") ? "" : "none";
   const th = THEMES[S.theme] || THEMES.classic, stops = $("wg").querySelectorAll("stop");
   if (stops[0].getAttribute("stop-color") !== th.c[0]) { stops[0].setAttribute("stop-color", th.c[0]); stops[1].setAttribute("stop-color", th.c[1]); }
   const hr = new Date().getHours();
@@ -898,7 +944,7 @@ function render() {
   if (vis("history")) renderHist(n, g);
   if (vis("shop")) {
     setHTML("friendsel", JSON.stringify(S.friends) + JSON.stringify(S.friendsOn) + journeyDays(), () => FRIENDS.map(([at, id, name]) => '<div class="item' + (S.friends[id] ? "" : " lockd") + '"><svg viewBox="-24 -18 48 32"><g>' + FART[id] + "</g></svg><b>" + name + "</b>" + (S.friends[id] ? '<button class="tog" data-fr="' + id + '" aria-pressed="' + !!S.friendsOn[id] + '">' + (S.friendsOn[id] ? "In bowl" : "Stored") + "</button>" : '<button class="buy" disabled>Day ' + at + "</button>") + "</div>").join(""));
-    setHTML("treats", S.pearls + "|" + S.shields, () => '<div class="item"><svg viewBox="0 0 60 50"><ellipse cx="30" cy="34" rx="22" ry="10" fill="#E9C46A"/><path d="M14 30l6-8 5 6 6-9 5 8 6-6 4 9" fill="#F4A261"/></svg><b>Fish flakes</b><button class="buy" data-x="flakes"' + (S.pearls < 10 ? " disabled" : "") + '><span class="pearl"></span>10</button></div>' +
+    setHTML("treats", S.pearls + "|" + S.shields + "|" + (S.food || 0), () => '<div class="item"><svg viewBox="0 0 60 50"><ellipse cx="30" cy="34" rx="22" ry="10" fill="#E9C46A"/><path d="M14 30l6-8 5 6 6-9 5 8 6-6 4 9" fill="#F4A261"/></svg><b>Fish flakes <small class="mute">3 feeds' + (S.food ? ", " + S.food + " left" : "") + '</small></b><button class="buy" data-x="flakes"' + (S.pearls < 10 || (S.food || 0) > 27 ? " disabled" : "") + '><span class="pearl"></span>10</button></div>' +
       '<div class="item"><svg viewBox="0 0 24 26"><path d="M12 1l9 4v7c0 6-4 10-9 13C7 22 3 18 3 12V5z" fill="#2FA8E8"/><path d="M8 13l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Streak shield</b><button class="buy" data-x="shield"' + (S.pearls < 60 || S.shields >= 2 ? " disabled" : "") + ">" + (S.shields >= 2 ? "Full (2)" : '<span class="pearl"></span>60') + "</button></div>");
     setHTML("themes", S.pearls + S.theme + JSON.stringify(S.themes), () => Object.entries(THEMES).map(([id, t]) => { const own = !t.cost || S.themes[id]; return '<div class="item"><svg viewBox="0 0 60 50"><defs><linearGradient id="tg-' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + t.c[0] + '"/><stop offset="1" stop-color="' + t.c[1] + '"/></linearGradient></defs><circle cx="30" cy="27" r="21" fill="url(#tg-' + id + ')" stroke="#fff" stroke-width="3"/></svg><b>' + t.name + "</b>" + (own ? '<button class="tog" data-th="' + id + '" aria-pressed="' + (S.theme === id) + '">' + (S.theme === id ? "In use" : "Use") + "</button>" : '<button class="buy" data-tb="' + id + '"' + (S.pearls < t.cost ? " disabled" : "") + '><span class="pearl"></span>' + t.cost + "</button>") + "</div>"; }).join(""));
   }
@@ -986,7 +1032,7 @@ function showGrow(st) {
   $("gfish").innerHTML = '<g transform="scale(' + (0.6 + st * 0.13).toFixed(2) + ')">' + fishArt("happy", st === 3, !!S.placed.crown) + "</g>";
   $("gt").textContent = S.name + " grew!";
   $("gp").textContent = "Now " + (STAGES[st].name === "Adult" ? "an " : "a ") + STAGES[st].name + " goldfish. New quests unlocked.";
-  $("grow").hidden = false; confetti(); sfx("grow");
+  $("grow").hidden = false; confetti(); sfx("celebrate");
 }
 
 // actions
@@ -998,11 +1044,11 @@ $("drink").addEventListener("click", () => {
   const prevMl = mlOn(k); S.log[k] = n + 1; S.ml[k] = prevMl + S.size; (S.cups[k] = S.cups[k] || []).push(S.size); (S.times[k] = S.times[k] || []).push(Date.now());
   let full = false;
   if (n + 1 >= G() && !S.happy[k]) { S.happy[k] = 1; full = true; if (S.comeback && S.comeback.start === k && !S.claimed["cb|" + k]) { S.claimed["cb|" + k] = 1; S.pearls += 15; setTimeout(() => toast('Welcome-back bonus: <span class="pearl"></span> +15', 3000), 3200); } }
-  save(); drip(); sfx("blub"); scheduleRender(450);
+  save(); drip(); sfx("kaching"); setTimeout(() => sfx("blub"), 420); scheduleRender(450);
   if (was !== "dry" && n + 1 > (S.gmax[k] || 0) && (S.gbub[k] || 0) + document.querySelectorAll(".gbub").length < G()) setTimeout(goldBubble, 900);
   S.gmax[k] = Math.max(S.gmax[k] || 0, n + 1);
   if (full) {
-    setTimeout(() => { confetti(); sfx("chime"); say("Yay! My bowl is full. Thank you!", 3500); toast("Bowl full! Claim your reward in Quests.", 2800); }, 700);
+    setTimeout(() => { confetti(); sfx("celebrate"); say("Yay! My bowl is full. Thank you!", 3500); toast("Bowl full! Claim your reward in Quests.", 2800); }, 700);
     const st = stageOf(happyCount());
     if (st > S.stageSeen) { S.stageSeen = st; save(); setTimeout(() => showGrow(st), 2400); }
   } else if (was === "dry") setTimeout(() => say("Gasp... water! I'm alive again. Still angry with you, though.", 3600), 600);
@@ -1020,14 +1066,65 @@ $("undo").addEventListener("click", () => {
 $("fishHit").addEventListener("click", () => {
   const b = $("fishBob"); b.classList.remove("wig"); void b.getBoundingClientRect(); b.classList.add("wig"); setTimeout(() => b.classList.remove("wig"), 600);
   const first = !S.petted[tk()]; S.petted[tk()] = true; save();
-  say(["dry", "angry"].includes(mood(count())) ? "Hmph! Don't \"hi\" me. Water first." : TAPS[Math.floor(Math.random() * TAPS.length)], 2500);
+  const mm = mood(count()); sfx("blub"); say(["dry", "angry"].includes(mm) ? "Hmph! Don't \"hi\" me. Water first." : tapLine(mm), 2600);
   if (first) render();
 });
+function svgPt(el) { const r = el.getBoundingClientRect(), m = $("bowl").getScreenCTM(); if (!m) return { x: 160, y: 200 }; const p = new DOMPoint(r.left + r.width / 2, r.top + r.height / 2).matrixTransform(m.inverse()); return { x: p.x, y: p.y }; }
+let feeding = false;
+$("foodjar").addEventListener("click", () => {
+  if (feeding || !(S.food > 0)) return;
+  const m = mood(count());
+  if (m === "dry") { sfx("blub"); say("I can't eat in a dry bowl! Water first, please.", 2800); return; }
+  if ((S.fedUntil || 0) - Date.now() > 8 * 60000) { sfx("blub"); say("I'm stuffed! Save some for later.", 2400); return; }
+  feeding = true; S.food--; save(); render(); sfx("pop"); say("Ooh, food!", 2400);
+  const swim = $("fishSwim"); swim.classList.add("paused"); const fr = $("fishScale").getBoundingClientRect(), mtx = $("bowl").getScreenCTM(), flip = new DOMMatrix(getComputedStyle(swim).transform).a < 0;
+  const edge = mtx ? new DOMPoint(flip ? fr.left : fr.right, fr.top + fr.height * .55).matrixTransform(mtx.inverse()) : { x: 190, y: 200 };
+  const fp = { x: edge.x + (flip ? 10 : -10), y: edge.y }, top = Math.max(76, Math.min(fp.y - 40, 200));
+  swim.classList.add("paused");
+  const g = $("pellets"), cols = ["#F4A261", "#E9C46A", "#E76F51"];
+  const ps = [-14, -4, 6, 15].map((dx, i) => { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("r", 4.5); c.setAttribute("fill", cols[i % 3]); c.setAttribute("class", "pellet"); c.style.transform = "translate(" + (fp.x + dx) + "px," + (top - 40) + "px)"; g.appendChild(c); return c; });
+  requestAnimationFrame(() => requestAnimationFrame(() => ps.forEach((c, i) => { c.style.transitionDelay = i * 0.12 + "s"; c.style.transform = "translate(" + (fp.x + (i - 1.5) * 5) + "px," + (fp.y - 4) + "px)"; })));
+  setTimeout(() => { const b = $("fishBob"); b.classList.add("eat"); sfx("eat"); ps.forEach((c, i) => setTimeout(() => { c.style.opacity = 0; }, i * 220)); }, 1300);
+  setTimeout(() => {
+    ps.forEach(c => c.remove()); $("fishBob").classList.remove("eat"); swim.classList.remove("paused"); feeding = false;
+    S.fedUntil = Date.now() + 10 * 60000; save(); sfx("blub"); talkUntil = 0; render();
+    const low = m === "thirsty" || m === "angry";
+    say(low ? "Yum! Thank you... but my water's still low. A glass, please?" : ["Yum yum! Thank you!", "Nom nom nom. Delicious!", "Best snack ever!", "Tummy full, fins happy!"][Math.floor(Math.random() * 4)], 3000);
+    clearTimeout(fedTimer); fedTimer = setTimeout(() => scheduleRender(0), 10 * 60000 + 500);
+  }, 2400);
+});
+let fedTimer = 0;
+const POKE = {
+  weed: ["swish", ["Wheee! Seaweed tickles.", "Swish swish!", "Hide and seek in the seaweed?"]],
+  pebbles: ["plink", ["So shiny! My rainbow pebbles.", "Plink plink! Pretty colours."]],
+  stone: ["bubbles", ["Bubble party!", "Bubbles! Catch them if you can."], 1],
+  chest: ["sparkle", ["Ooh, treasure! It's all mine.", "Shh, that's where I hide my pearls."], 1],
+  castle: ["knock", ["Knock knock! Anyone home?", "My castle, my rules. Blub!"]],
+  coral: ["sparkle", ["Brrr, snowy coral!", "Winter sparkle!"]],
+  lily: ["chime", ["Smells like spring up there.", "A flower for my bowl!"]],
+  shell: ["chime", ["Listen... I can hear the sea!", "Sunny shell, happy fish."]],
+  boat: ["chime", ["Ahoy, little leaf boat!", "Sail away... but come back!"]],
+  snail: ["blub", ["Slow and steady, just like your habit!", "Snail says hi. Very slowly."]],
+  shrimp: ["plink", ["Shrimp is doing jumping jacks!", "Boing! Shrimp hop!"]],
+  guppy: ["bubbles", ["Guppy wants to race me!", "Zoom! Guppy is fast."]],
+  pleco: ["knock", ["Pleco is cleaning. Such a helper.", "Suck suck! Pleco loves glass."]],
+  seahorse: ["sparkle", ["Seahorse does a tiny curtsy!", "Neigh... I mean, blub!"]]
+};
+for (const d of DECOR) { const el = $("d-" + d.id); if (!el || d.id === "crown") continue; const [x, y, w, h] = d.vb.split(" ").map(Number), W = Math.max(w, 40), H = Math.max(h, 40); const r = document.createElementNS("http://www.w3.org/2000/svg", "rect"); r.setAttribute("x", x - (W - w) / 2); r.setAttribute("y", y - (H - h) / 2); r.setAttribute("width", W); r.setAttribute("height", H); r.setAttribute("fill", "transparent"); el.insertBefore(r, el.firstChild); el.dataset.poke = d.id; el.setAttribute("role", "button"); el.setAttribute("aria-label", d.name); }
+function burst(x, y, n) { const g = $("bubbles"); for (let i = 0; i < n; i++) { const c = document.createElementNS("http://www.w3.org/2000/svg", "circle"); c.setAttribute("cx", x + (Math.random() * 16 - 8)); c.setAttribute("cy", y); c.setAttribute("r", 2 + Math.random() * 2.5); c.setAttribute("fill", "#fff"); c.setAttribute("class", "burst"); c.style.animationDelay = i * 0.08 + "s"; g.appendChild(c); setTimeout(() => c.remove(), 2600); } }
+$("bowl").addEventListener("click", e => {
+  const el = e.target.closest("[data-poke]"); if (!el) return;
+  const id = el.dataset.poke, P = POKE[id]; if (!P) return;
+  const tgt = el.dataset.poke && el.querySelector(":scope > g") && FPOS[id] ? el.querySelector(":scope > g") : el;
+  tgt.classList.remove("poke"); void tgt.getBoundingClientRect(); tgt.classList.add("poke"); setTimeout(() => tgt.classList.remove("poke"), 600);
+  sfx(P[0]); if (P[2] && $("bubbles").style.display !== "none") { const p = svgPt(el); burst(p.x, p.y, 6); }
+  if (mood(count()) !== "dry") say(P[1][Math.floor(Math.random() * P[1].length)], 2400);
+});
 $("quests").addEventListener("click", e => {
-  if (e.target.closest("#chclaim")) { const c = S.chal, sid = SEASONS[seasonNow()]; if (S.claimed["ch|" + c.wk]) return; S.claimed["ch|" + c.wk] = 1; S.pearls += 40; S.owned[sid] = true; S.placed[sid] = true; save(); sfx("grow"); confetti(); plusFx(e.target, 40); toast("Challenge done! " + DECOR.find(d => d.id === sid).name + " added to your bowl.", 3500); scheduleRender(300); return; }
+  if (e.target.closest("#chclaim")) { const c = S.chal, sid = SEASONS[seasonNow()]; if (S.claimed["ch|" + c.wk]) return; S.claimed["ch|" + c.wk] = 1; S.pearls += 40; S.owned[sid] = true; S.placed[sid] = true; save(); sfx("celebrate"); confetti(); plusFx(e.target, 40); toast("Challenge done! " + DECOR.find(d => d.id === sid).name + " added to your bowl.", 3500); scheduleRender(300); return; }
   const btn = e.target.closest("button[data-q]"); if (!btn) return;
   const q = QUESTS.find(x => x.id === btn.dataset.q); if (!q || S.claimed[qKey(q)]) return;
-  S.claimed[qKey(q)] = 1; S.pearls += q.reward; save(); sfx("chime"); plusFx(btn, q.reward); scheduleRender(300);
+  S.claimed[qKey(q)] = 1; S.pearls += q.reward; save(); sfx("celebrate"); plusFx(btn, q.reward); scheduleRender(300);
 });
 $("shop").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -1037,7 +1134,7 @@ $("shop").addEventListener("click", e => {
 $("friendsel").addEventListener("click", e => { const b = e.target.closest("button[data-fr]"); if (!b) return; S.friendsOn[b.dataset.fr] = !S.friendsOn[b.dataset.fr]; save(); render(); });
 $("treats").addEventListener("click", e => {
   const b = e.target.closest("button[data-x]"); if (!b || b.disabled) return;
-  if (b.dataset.x === "flakes" && S.pearls >= 10) { S.pearls -= 10; save(); showTab("home"); const fb = $("fishBob"); fb.classList.remove("wig"); void fb.getBoundingClientRect(); fb.classList.add("wig"); setTimeout(() => fb.classList.remove("wig"), 600); sfx("chime"); S.fedUntil = Date.now() + 30 * 60000; save(); render(); say("Yum, flakes! Thank you! I feel loved.", 2600); }
+  if (b.dataset.x === "flakes" && S.pearls >= 10 && (S.food || 0) <= 27) { S.pearls -= 10; S.food = (S.food || 0) + 3; save(); sfx("pop"); showTab("home"); render(); const j = $("foodjar"); j.classList.remove("new"); void j.offsetWidth; j.classList.add("new"); say("Food! Tap the jar to feed me.", 2800); }
   if (b.dataset.x === "shield" && S.pearls >= 60 && S.shields < 2) { S.pearls -= 60; S.shields++; save(); sfx("chime"); toast("Streak shield added. You have " + S.shields + ".", 2600); render(); }
 });
 $("themes").addEventListener("click", e => {
@@ -1251,7 +1348,7 @@ function renderBadges() {
       (ok && !got ? '<button data-bd="' + b.id + '"><span class="pearl"></span>20</button>' : ok ? '<span class="mute">Earned</span>' : "") + "</div>"; }).join("");
   setHTML("badges", html, () => html);
 }
-$("badges").addEventListener("click", e => { const b = e.target.closest("button[data-bd]"); if (!b || S.badges[b.dataset.bd]) return; S.badges[b.dataset.bd] = 1; S.pearls += 20; save(); sfx("chime"); plusFx(b, 20); scheduleRender(300); });
+$("badges").addEventListener("click", e => { const b = e.target.closest("button[data-bd]"); if (!b || S.badges[b.dataset.bd]) return; S.badges[b.dataset.bd] = 1; S.pearls += 20; save(); sfx("celebrate"); plusFx(b, 20); scheduleRender(300); });
 function renderRecap() {
   const days = Array.from({ length: 7 }, (_, i) => keyOf(shift(new Date(), -6 + i)));
   const full = days.filter(k => S.happy[k]).length, tot = days.reduce((a, k) => a + (k === tk() ? count() : S.log[k] || 0), 0);
